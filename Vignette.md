@@ -53,7 +53,9 @@ This loads `ggplot2`, `RColorBrewer`, `grid`, `scales`, and the `cellProfiles` f
 
 2. Load your data prepared as described above.
 ```R
-data_path <- system.file("extdata", "ftsZ_profiles.csv", package = "cellProfiles")
+data_path <- system.file("extdata", 
+                         "ftsZ_profiles.csv", 
+                         package = "cellProfiles")
 dtable <- read.table(data_path, header=FALSE, sep=",")
 ```
 
@@ -76,17 +78,24 @@ profileResults <- cellProfiles(data=dtable, contrast="norm")
 g <- ggplot(data=profileResults$interpolated, 
             mapping=aes(x=x, y=y, fill=intensity, color=intensity) ) + 
   #geom_tile() +
-  geom_raster() + #an alternative rendering mode to geom_tile(). faster but may have compatibility limitations
-	scale_y_continuous(expand=c(0,0), breaks=seq(0,1,0.25), trans="reverse") + 
+  geom_raster() + #an alternative rendering mode to geom_tile(). 
+  #faster but may have compatibility limitations
+	scale_y_continuous(expand=c(0,0), 
+	                   breaks=seq(0,1,0.25), 
+	                   trans="reverse") + 
 	scale_x_continuous(expand=c(0,0)) +
   coord_cartesian(ylim=c(0,1)) +
   theme_classic() +
   theme(axis.line.x = element_line(color="grey40", size = 0.7), 
         axis.line.y = element_line(color="grey40", size = 0.7), 
         plot.title = element_text(hjust = 0.5)) +
-  scale_fill_gradientn(colours=rev(brewer.pal(9, "YlGnBu")), guide="colorbar", na.value=NA) + 
-  scale_color_gradientn(colours=rev(brewer.pal(9,"YlGnBu")), guide="colorbar", na.value=NA) + 
-	labs(x="distance from midcell (um)", y="fraction of cell cycle", title="1- position=\"center\"")
+  scale_fill_gradientn(colours=rev(brewer.pal(9, "YlGnBu")), 
+                       guide="colorbar", na.value=NA) + 
+  scale_color_gradientn(colours=rev(brewer.pal(9,"YlGnBu")), 
+                        guide="colorbar", na.value=NA) + 
+	labs(x="distance from midcell (um)", 
+	     y="fraction of cell cycle", 
+	     title="1- position=\"center\"")
 
 #use the following within RStudio:
 #dev.new(width=4, height=3, noRStudioGD=TRUE)
