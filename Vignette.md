@@ -111,16 +111,21 @@ profileResults<-cellProfiles(data=dtable, position="left", contrast="norm")
 g2 <- ggplot(data=profileResults$native, 
              mapping=aes(x=x, y=y, fill=intensity, color=intensity ) ) + 
   geom_raster() +
-  scale_y_continuous(expand=c(0,0), breaks=seq(0,1,0.25), trans="reverse") + 
+  scale_y_continuous(expand=c(0,0), 
+                     breaks=seq(0,1,0.25), trans="reverse") + 
   scale_x_continuous(expand=c(0,0)) +
   coord_cartesian(ylim=c(0,1)) +
   theme_classic() +
   theme(axis.line.x = element_line(color="grey40", size = 0.7), 
         axis.line.y = element_line(color="grey40", size = 0.7), 
         plot.title = element_text(hjust = 0.5) ) +
-  scale_fill_gradientn(colours=rev(brewer.pal(9, "YlGnBu")), guide="colorbar", na.value=NA) + 
-  scale_color_gradientn(colours=rev(brewer.pal(9,"YlGnBu")), guide="colorbar", na.value=NA) + 
-  labs(x="length of cell (um)", y="fraction of cell cycle", title="2- position=\"left\"")
+  scale_fill_gradientn(colours=rev(brewer.pal(9, "YlGnBu")), 
+                       guide="colorbar", na.value=NA) + 
+  scale_color_gradientn(colours=rev(brewer.pal(9,"YlGnBu")), 
+                        guide="colorbar", na.value=NA) + 
+  labs(x="length of cell (um)", 
+       y="fraction of cell cycle", 
+       title="2- position=\"left\"")
 
 #use the following within RStudio:
 #dev.new(width=4, height=3, noRStudioGD=TRUE)
@@ -344,7 +349,8 @@ print(pt10,vp=vplayout(1,2))
 print(pt11,vp=vplayout(2,1))
 print(pt12,vp=vplayout(2,2))
 print(pt13,vp=vplayout(3,1))
-print(pt14,vp=vplayout(3,2))```
+print(pt14,vp=vplayout(3,2))
+```
 
 ## Additional ways to plot data
 Depending on how creative you're feeling, there are a variety of other ways to use this length/intensity data. For instance, you can split the cell length population into distinct quantiles, then plot each quantile as pseudo-violin plots, where width indicates average intensity per relative cell length within that quantile (graph 15). Okay, maybe that is getting a little *too* creative.
@@ -459,7 +465,8 @@ pt17 <- ggplot(data=profileResults$proportional,
 		     y="normalized intensity", 
 		     title="17- line plots split between short, medium,\n& long cells (simple mean & confidence)")
 
-#note: mean_cl_boot (based on smean.cl.boot from the Hmisc package) is "a very fast implementation of the basic nonparametric bootstrap for obtaining confidence limits for the population mean without assuming normality"
+#note: mean_cl_boot (based on smean.cl.boot from the Hmisc package) is "a very fast implementation of the basic
+# nonparametric bootstrap for obtaining confidence limits for the population mean without assuming normality"
 
 #================================================================
 #18- gaussian kernel density \nplot of cell lengths
