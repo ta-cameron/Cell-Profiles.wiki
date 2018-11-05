@@ -71,19 +71,15 @@ profileResults <- cellProfiles(data=dtable, contrast="norm")
 
 5. Use `ggplot2` to generate the demograph.
 ```R
-#CENTERED -norm
-# this is a good starting point for structuring your ggplot command
-# Note: uses interpolated data set: profileResults$interpolated
-# For non-interpolated data, use: profileResults$native 
 g <- ggplot(data=profileResults$interpolated, 
             mapping=aes(x=x, y=y, fill=intensity, color=intensity) ) + 
   #geom_tile() +
   geom_raster() + #an alternative rendering mode to geom_tile(). 
-  #faster but may have compatibility limitations
-	scale_y_continuous(expand=c(0,0), 
-	                   breaks=seq(0,1,0.25), 
-	                   trans="reverse") + 
-	scale_x_continuous(expand=c(0,0)) +
+                  #faster but may have compatibility limitations
+  scale_y_continuous(expand=c(0,0), 
+                     breaks=seq(0,1,0.25), 
+                     trans="reverse") + 
+  scale_x_continuous(expand=c(0,0)) +
   coord_cartesian(ylim=c(0,1)) +
   theme_classic() +
   theme(axis.line.x = element_line(color="grey40", size = 0.7), 
@@ -93,9 +89,9 @@ g <- ggplot(data=profileResults$interpolated,
                        guide="colorbar", na.value=NA) + 
   scale_color_gradientn(colours=rev(brewer.pal(9,"YlGnBu")), 
                         guide="colorbar", na.value=NA) + 
-	labs(x="distance from midcell (um)", 
-	     y="fraction of cell cycle", 
-	     title="1- position=\"center\"")
+  labs(x="distance from midcell (um)", 
+       y="fraction of cell cycle", 
+       title="1- position=\"center\"")
 
 #use the following within RStudio:
 #dev.new(width=4, height=3, noRStudioGD=TRUE)
@@ -228,20 +224,18 @@ Centered graphs make it easier to see midcell localization patterns, although th
 ```R
 #Modifying the previous plots to save space 
 g <- g + 
-     theme_classic(base_size = 10) + 
-     theme(
-           axis.line.x = element_line(color="grey40", size = 0.7), 
-           axis.line.y = element_line(color="grey40", size = 0.7), 
-           legend.position="none", 
-           plot.title = element_text(hjust = 0.5))
+  theme_classic(base_size = 10) + 
+  theme(axis.line.x = element_line(color="grey40", size = 0.7), 
+        axis.line.y = element_line(color="grey40", size = 0.7), 
+        legend.position="none", 
+        plot.title = element_text(hjust = 0.5))
 
 g2 <- g2 + 
-      theme_classic(base_size = 10) + 
-      theme(
-            axis.line.x = element_line(color="grey40", size = 0.7), 
-            axis.line.y = element_line(color="grey40", size = 0.7), 
-            legend.position="none", 
-            plot.title = element_text(hjust = 0.5))
+  theme_classic(base_size = 10) + 
+  theme(axis.line.x = element_line(color="grey40", size = 0.7), 
+        axis.line.y = element_line(color="grey40", size = 0.7), 
+        legend.position="none", 
+        plot.title = element_text(hjust = 0.5))
 
 #the following is simply making use of grid to output this in a bit nicer layout
 vplayout <- function(x,y) viewport(layout.pos.row=x,layout.pos.col=y)
@@ -259,10 +253,12 @@ A simple alternative to native contrast is to simply stretch the range of fluore
 
 ```R
 profileResults <- cellProfiles(data=dtable)
-pt3 <- g %+% profileResults$interpolated + labs(title="3- contrast=\"native\"\n")
+pt3 <- g %+% profileResults$interpolated + 
+  labs(title="3- contrast=\"native\"\n")
 
 profileResults<-cellProfiles(data=dtable,contrast="max",range=c(0,1))
-pt4 <- g %+% profileResults$interpolated + labs(title="4- contrast=\"max\",\n range=c(0,1)")
+pt4 <- g %+% profileResults$interpolated + 
+  labs(title="4- contrast=\"max\",\n range=c(0,1)")
 
 grid.newpage()
 pushViewport(viewport(layout=grid.layout(1,2)))
@@ -275,17 +271,25 @@ One way to resolve differences in fluorescence is by dividing each value in the 
 Graphs 5-8 demonstrate how different range settings can have significant impacts on the contrast of the final graph. The range often needs to be fine-tuned for each data set, depending on the distribution of high & low fluorescence values.
 
 ```R
-profileResults<-cellProfiles(data=dtable,contrast="norm",range=c(0,1))
-pt5 <- g %+% profileResults$interpolated + labs(title="5- contrast=\"norm\",\n range=c(0,1)")
+profileResults <- cellProfiles(data=dtable,contrast="norm",
+                               range=c(0,1))
+pt5 <- g %+% profileResults$interpolated + 
+  labs(title="5- contrast=\"norm\",\n range=c(0,1)")
 
-profileResults<-cellProfiles(data=dtable,contrast="norm",range=c(0.005,0.995))
-pt6 <- g %+% profileResults$interpolated + labs(title="6- contrast=\"norm\",\n range=c(0.005,0.995)")
+profileResults <- cellProfiles(data=dtable,contrast="norm",
+                               range=c(0.005,0.995))
+pt6 <- g %+% profileResults$interpolated + 
+  labs(title="6- contrast=\"norm\",\n range=c(0.005,0.995)")
 
-profileResults<-cellProfiles(data=dtable,contrast="norm",range=c(0.02,0.98))
-pt7 <- g %+% profileResults$interpolated + labs(title="7- contrast=\"norm\",\n range=c(0.02,0.98)")
+profileResults <- cellProfiles(data=dtable,contrast="norm",
+                               range=c(0.02,0.98))
+pt7 <- g %+% profileResults$interpolated + 
+  labs(title="7- contrast=\"norm\",\n range=c(0.02,0.98)")
 
-profileResults<-cellProfiles(data=dtable,contrast="norm",range=c(0.05,0.95))
-pt8 <- g %+% profileResults$interpolated + labs(title="8- contrast=\"norm\",\n range=c(0.05,0.95)")
+profileResults <- cellProfiles(data=dtable,contrast="norm",
+                               range=c(0.05,0.95))
+pt8 <- g %+% profileResults$interpolated + 
+  labs(title="8- contrast=\"norm\",\n range=c(0.05,0.95)")
 
 grid.newpage()
 pushViewport(viewport(layout=grid.layout(2,2)))
@@ -302,22 +306,36 @@ The orientations of all cells can be flipped by setting reverse=TRUE (compare gr
 
 ```R
 profileResults <- cellProfiles(data=dtable,contrast="max")
-pt9 <-g %+% profileResults$interpolated + labs(title="9- align=\"native\",\n contrast=\"max\"")
+pt9 <-g %+% profileResults$interpolated + 
+  labs(title="9- align=\"native\",\n contrast=\"max\"")
 
-profileResults <- cellProfiles(data=dtable,align="orient",contrast="max")
-pt10 <-g %+% profileResults$interpolated + labs(title="10- align=\"orient\",\n contrast=\"max\"")
+profileResults <- cellProfiles(data=dtable,align="orient",
+                               contrast="max")
+pt10 <-g %+% profileResults$interpolated + 
+  labs(title="10- align=\"orient\",\n contrast=\"max\"")
 
-profileResults <- cellProfiles(data=dtable,align="random",contrast="max")
-pt11 <- g %+% profileResults$interpolated + labs(title="11- align=\"random\",\n contrast=\"max\"")
+profileResults <- cellProfiles(data=dtable,align="random",
+                               contrast="max")
+pt11 <- g %+% profileResults$interpolated + 
+  labs(title="11- align=\"random\",\n contrast=\"max\"")
 
-profileResults <- cellProfiles(data=dtable,align="orient",contrast="max",reverse=TRUE)
-pt12 <- g %+% profileResults$interpolated + labs(title="12- align=\"orient\", reverse=TRUE, \ncontrast=\"max\"")
+profileResults <- cellProfiles(data=dtable,align="orient",
+                               contrast="max",
+                               reverse=TRUE)
+pt12 <- g %+% profileResults$interpolated + 
+  labs(title="12- align=\"orient\", reverse=TRUE, \ncontrast=\"max\"")
 
-profileResults <- cellProfiles(data=dtable,align=profileResults,contrast="max",reverse=TRUE)
-pt13 <- g %+% profileResults$interpolated + labs(title="13- align=profileResults, \nreverse=TRUE, contrast=\"max\"")
+profileResults <- cellProfiles(data=dtable,
+                               align=profileResults,
+                               contrast="max",reverse=TRUE)
+pt13 <- g %+% profileResults$interpolated + 
+  labs(title="13- align=profileResults, \nreverse=TRUE, contrast=\"max\"")
 
-profileResults <- cellProfiles(data=dtable,align=profileResults,contrast="max",reverse=TRUE)
-pt14 <-g %+% profileResults$interpolated + labs(title="14- align=profileResults, \nreverse=TRUE, contrast=\"max\"")
+profileResults <- cellProfiles(data=dtable,
+                               align=profileResults,contrast="max",
+                               reverse=TRUE)
+pt14 <-g %+% profileResults$interpolated + 
+  labs(title="14- align=profileResults, \nreverse=TRUE, contrast=\"max\"")
 
 grid.newpage()
 pushViewport(viewport(layout=grid.layout(3,2)))
@@ -326,8 +344,7 @@ print(pt10,vp=vplayout(1,2))
 print(pt11,vp=vplayout(2,1))
 print(pt12,vp=vplayout(2,2))
 print(pt13,vp=vplayout(3,1))
-print(pt14,vp=vplayout(3,2))
-```
+print(pt14,vp=vplayout(3,2))```
 
 ## Additional ways to plot data
 Depending on how creative you're feeling, there are a variety of other ways to use this length/intensity data. For instance, you can split the cell length population into distinct quantiles, then plot each quantile as pseudo-violin plots, where width indicates average intensity per relative cell length within that quantile (graph 15). Okay, maybe that is getting a little *too* creative.
@@ -342,68 +359,75 @@ Graph 18 simply plots the gaussian kernel density estimate of the cell length of
 # wherein I badly abuse geom_violin for something it was never intended
 #================================================================
 
-#contrast="max" yields the greatest variability, but native or norm may be more representative of the average
+#contrast="max" yields the greatest variability, but 
+#native or norm may be more representative of the average
 profileResults <- cellProfiles(data=dtable, contrast="max")
 
 #first determine cell lengths --> cell
 profileResults$interpolated$cell <- NA
 profileResults$proportional$cell <- NA
 for (i in unique(profileResults$interpolated$y)){
-  cell <- max(profileResults$native[profileResults$native$y == i & 
-              !is.na(profileResults$native$intensity), "x"], na.rm=TRUE) -
-           min(profileResults$native[profileResults$native$y == i & 
-              !is.na(profileResults$native$intensity), "x"], na.rm=TRUE)
+  cell <- max(profileResults$native[profileResults$native$y == i &
+               !is.na(profileResults$native$intensity), "x"], na.rm=TRUE) -
+          min(profileResults$native[profileResults$native$y == i & 
+               !is.na(profileResults$native$intensity), "x"], na.rm=TRUE)
   profileResults$interpolated[profileResults$interpolated$y == i, "cell"] <- cell
   profileResults$proportional[profileResults$proportional$y == i, "cell"] <- cell
 }
 rm(cell)
 
 #next categorize into five discrete quantiles --> cell_cat
-cutoffs <- quantile(profileResults$interpolated$cell, probs=c(0,0.2,0.4,0.6,0.8), na.rm=TRUE )
+cutoffs <- quantile(profileResults$interpolated$cell,
+                    probs=c(0,0.2,0.4,0.6,0.8), 
+                    na.rm=TRUE )
 profileResults$interpolated$cell_cat <- NA
 profileResults$proportional$cell_cat <- NA
+
 for(i in unique(profileResults$interpolated$cell)){
   cell_cat <- cutoffs[[ which( cutoffs==max(cutoffs[(cutoffs <= i )]) ) ]]
-  profileResults$interpolated[profileResults$interpolated$cell == i, "cell_cat"] <- cell_cat
-  profileResults$proportional[profileResults$proportional$cell == i, "cell_cat"] <- cell_cat
+  profileResults$interpolated[profileResults$interpolated$cell == i,
+                              "cell_cat"] <- cell_cat
+  profileResults$proportional[profileResults$proportional$cell == i,
+                              "cell_cat"] <- cell_cat
 }
 rm(cell_cat)
 
-pt15 <- ggplot(
-               data=profileResults$proportional, 
-               mapping=aes(x=factor(cell_cat), y=x*cell_cat, weight=(intensity)^2 ) ) +
+pt15 <- ggplot(data=profileResults$proportional,
+               mapping=aes(x=factor(cell_cat), 
+                           y=x*cell_cat, 
+                           weight=(intensity)^2 ) ) +
     #also look into using scale="count" or "area"
-	geom_violin(adjust=0.5, bw="sj", scale="width") +
+		geom_violin(adjust=0.5, bw="sj", scale="width") +
   	theme_classic(base_size=10) +
-        theme(
-              axis.line.x = element_line(color="grey40", size = 0.7), 
-              axis.line.y = element_line(color="grey40", size = 0.7), 
-              plot.title = element_text(hjust = 0.5)) +
-	labs(
-             x="cell length quantile\n(widths indicate relative min/max intensity)",
-             y="cell length (um)",title="15- cell length quantile profiles")
+    theme(axis.line.x = element_line(color="grey40", size = 0.7),
+          axis.line.y = element_line(color="grey40", size = 0.7), 
+          plot.title = element_text(hjust = 0.5)) +
+		labs(
+		  x="cell length quantile\n(widths indicate relative min/max intensity)",
+		  y="cell length (um)",
+		  title="15- cell length quantile profiles")
 
 #================================================================
 #16- line plots with rank-colored lines
 #================================================================
 profileResults <- cellProfiles(data=dtable,contrast="norm",align="orient")
 
-pt16 <- ggplot(
-               data=profileResults$proportional, 
-               mapping=aes(x=x, y=intensity, group=factor(y), color=y) ) +
-        geom_line(stat="identity", position="identity", alpha=0.3) +
-        coord_cartesian(xlim=c(0,1)) +
-        theme_classic(base_size=10) +
-        theme(
-              axis.line.x = element_line(color="grey40", size = 0.7), 
-              axis.line.y = element_line(color="grey40", size = 0.7), 
-              plot.title = element_text(hjust = 0.5), 
-              legend.position="none") +
-        scale_color_gradient2(low="blue", mid="purple", high="red", midpoint=0.5) +
-        labs(
-             x="fraction of cell length", 
-             y="normalized intensity", 
-             title="16- line plots colored by\nordered length of cells")
+pt16 <- ggplot(data=profileResults$proportional, 
+               mapping=aes(x=x, 
+                           y=intensity, 
+                           group=factor(y), 
+                           color=y) ) +
+  geom_line(stat="identity", position="identity", alpha=0.3) +
+  coord_cartesian(xlim=c(0,1)) +
+  theme_classic(base_size=10) +
+  theme(axis.line.x = element_line(color="grey40", size = 0.7), 
+        axis.line.y = element_line(color="grey40", size = 0.7), 
+        plot.title = element_text(hjust = 0.5), 
+        legend.position="none") +
+  scale_color_gradient2(low="blue", mid="purple", high="red", midpoint=0.5) +
+  labs(x="fraction of cell length", 
+       y="normalized intensity", 
+       title="16- line plots colored by\nordered length of cells")
 
 #================================================================
 #17- line plots split between short\nmedium & long cells (simple mean & confidence)
@@ -412,16 +436,28 @@ pt16 <- ggplot(
 #the next lines add a third colum that defines how to split the cells into categories
 profileResults$proportional$split <- round(profileResults$proportional$y*2)
 
-pt17 <- ggplot(data=profileResults$proportional, mapping=aes(x=x, y=intensity, group=factor(split), color=factor(split), fill=factor(split))) +
-		geom_line(mapping=aes(group=factor(y)), stat="identity", position="identity", alpha=0.5) +
-    stat_summary(fun.data="mean_cl_boot", geom="smooth", alpha=0.5, color=NA, fill="black") +
+pt17 <- ggplot(data=profileResults$proportional, 
+               mapping=aes(x=x, 
+                           y=intensity, 
+                           group=factor(split), 
+                           color=factor(split), 
+                           fill=factor(split))) +
+		geom_line(mapping=aes(group=factor(y)), 
+		          stat="identity", position="identity", alpha=0.5) +
+    stat_summary(fun.data="mean_cl_boot", geom="smooth", 
+                 alpha=0.5, color=NA, fill="black") +
 		stat_summary(fun.y="mean", geom="line", size=1.25) +
 		coord_cartesian(xlim=c(0,1)) +
 		scale_color_brewer(palette="Set1") +
 		scale_fill_brewer(palette="Set1") +
     theme_classic(base_size=10) +
-    theme(axis.line.x = element_line(color="grey40", size = 0.7), axis.line.y = element_line(color="grey40", size = 0.7), plot.title = element_text(hjust = 0.5), legend.position="none") +
-		labs(x="fraction of cell length", y="normalized intensity", title="17- line plots split between short, medium,\n& long cells (simple mean & confidence)")
+    theme(axis.line.x = element_line(color="grey40", size = 0.7),
+          axis.line.y = element_line(color="grey40", size = 0.7), 
+          plot.title = element_text(hjust = 0.5), 
+          legend.position="none") +
+		labs(x="fraction of cell length", 
+		     y="normalized intensity", 
+		     title="17- line plots split between short, medium,\n& long cells (simple mean & confidence)")
 
 #note: mean_cl_boot (based on smean.cl.boot from the Hmisc package) is "a very fast implementation of the basic nonparametric bootstrap for obtaining confidence limits for the population mean without assuming normality"
 
@@ -433,7 +469,10 @@ profileResults <- cellProfiles(data=dtable, position = "left")
 lengths <- rep(NA, length(profileResults$fliplist))
 n <- 1
 for (i in unique(profileResults$native$y)){
-  lengths[n] <- max(profileResults$native[profileResults$native$y == i & !is.na(profileResults$native$intensity), "x"], na.rm=TRUE)
+  lengths[n] <- 
+    max(profileResults$native[profileResults$native$y == i &
+                                !is.na(profileResults$native$intensity), "x"], 
+        na.rm=TRUE)
   n <- n+1
 }
 lengths <- as.data.frame(lengths)
@@ -441,10 +480,15 @@ lengths <- as.data.frame(lengths)
 pt18 <- ggplot(data=lengths, mapping=aes(x=lengths)) +
 		layer(geom="density", stat="density", position="identity") +
     theme_classic(base_size=10) +
-    theme(axis.line.x = element_line(color="grey40", size = 0.7), axis.line.y = element_line(color="grey40", size = 0.7), plot.title = element_text(hjust = 0.5), legend.position="none") +
+    theme(axis.line.x = element_line(color="grey40", size = 0.7),
+          axis.line.y = element_line(color="grey40", size = 0.7), 
+          plot.title = element_text(hjust = 0.5), 
+          legend.position="none") +
     scale_x_continuous(expand=c(0,0)) +
 		scale_y_continuous(expand=c(0,0), limits=c(0,1)) +
-		labs(x="cell length (um)", y="probability density", title="18- gaussian kernel density \nplot of cell lengths")
+		labs(x="cell length (um)", 
+		     y="probability density", 
+		     title="18- gaussian kernel density \nplot of cell lengths")
 
 grid.newpage()
 pushViewport(viewport(layout=grid.layout(2,2)))
@@ -467,48 +511,75 @@ If you have colocalization data, you can also visualize this by combining the re
 
 # first load two data sets [NOT SHOWN]
 # next run the cell profiles function for each of them
-# here I am simply reusing the same data set, but oriented to the left or right
-# obviously you will not want to *exactly* copy this to compare two *different* data sets
+# here I am simply reusing the same data set, 
+# but oriented to the left or right
+# obviously you will not want to *exactly* copy this 
+# to compare two *different* data sets
 
 # the range / contrast of each channel will need to be carefully adjusted
-profileResults1 <- cellProfiles(data=dtable,contrast="norm", align="orient", range=c(0.06,0.98))
-profileResults2 <- cellProfiles(data=dtable,contrast="norm",align="orient", reverse=TRUE, range=c(0.06,0.98))
+profileResults1 <- cellProfiles(data=dtable,
+                                contrast="norm", 
+                                align="orient", 
+                                range=c(0.06,0.98))
+
+profileResults2 <- cellProfiles(data=dtable,
+                                contrast="norm",
+                                align="orient", 
+                                reverse=TRUE, 
+                                range=c(0.06,0.98))
 
 #rescale intensities to 0-1
-profileResults1$interpolated$r <- rescale(profileResults1$interpolated$intensity)
-profileResults1$interpolated$g <- rescale(profileResults2$interpolated$intensity)
+profileResults1$interpolated$r <-
+  rescale(profileResults1$interpolated$intensity)
+profileResults1$interpolated$g <-
+  rescale(profileResults2$interpolated$intensity)
 
 #troubleshooting
-# if your two data sets do not have exactly the same number of points, you will get issues and errors!
-# MicrobeTracker occassionally produces such errors, so double check your data carefully if you use it.
-# it may help to look at the final data sets, which can be exported in wide-format with the code below
-# write.csv(as.matrix(profileResults1$interpolated$r), file="profile table 1 (red).csv")
-# write.csv(as.matrix(profileResults2$interpolated$g), file="profile table 2 (green).csv")
+# if your two data sets do not have exactly the same number of points, 
+# you will get issues and errors! MicrobeTracker occassionally produces 
+# such errors, so double check your data carefully if you use it.
+# it may help to look at the final data sets, which can be exported in 
+# wide-format with the code below
+# write.csv(as.matrix(profileResults1$interpolated$r), 
+#           file="profile table 1 (red).csv")
+# write.csv(as.matrix(profileResults2$interpolated$g), 
+#           file="profile table 2 (green).csv")
 
 #straight red/green probably works best, as straight blue too closely matches the black background
 
 #convert values to rgb
-profileResults1$interpolated$rgb[!is.na(profileResults1$interpolated$r)] <- rgb(
-  na.omit(profileResults1$interpolated$r),
-  na.omit(profileResults1$interpolated$g),
-  0 )
+profileResults1$interpolated$rgb[!is.na(profileResults1$interpolated$r)] <-
+  rgb(
+    na.omit(profileResults1$interpolated$r),
+    na.omit(profileResults1$interpolated$g),
+    0 )
 
-pt19 <- g %+% profileResults1$interpolated + aes(fill=rgb, color=rgb) +
-  scale_fill_identity() + scale_color_identity() +
-  labs(x="distance from midcell (um)", y="fraction of cell cycle", title="19- red/green colocalization")
+pt19 <- g %+% profileResults1$interpolated + 
+  aes(fill=rgb, color=rgb) +
+  scale_fill_identity() + 
+  scale_color_identity() +
+  labs(x="distance from midcell (um)", 
+       y="fraction of cell cycle", 
+       title="19- red/green colocalization")
 
 #alternate light blue / orange colors for a more color-blind friendly palette
 # in case you don't want to be evil
 
 #convert values to rgb
-profileResults1$interpolated$rgb[!is.na(profileResults1$interpolated$r)] <- rgb(
-  na.omit(profileResults1$interpolated$r),
-  0.5*na.omit(profileResults1$interpolated$g)+0.5*na.omit(profileResults1$interpolated$r),
-  na.omit(profileResults1$interpolated$g) )
+profileResults1$interpolated$rgb[!is.na(profileResults1$interpolated$r)] <-
+  rgb(
+    na.omit(profileResults1$interpolated$r),
+    0.5*na.omit(profileResults1$interpolated$g) +
+      0.5*na.omit(profileResults1$interpolated$r),
+    na.omit(profileResults1$interpolated$g) )
 
-pt20 <- g %+% profileResults1$interpolated + aes(fill=rgb, color=rgb) +
-  scale_fill_identity() + scale_color_identity() +
-  labs(x="distance from midcell (um)", y="fraction of cell cycle", title="20- blue/orange colocalization")
+pt20 <- g %+% profileResults1$interpolated + 
+  aes(fill=rgb, color=rgb) +
+  scale_fill_identity() + 
+  scale_color_identity() +
+  labs(x="distance from midcell (um)", 
+       y="fraction of cell cycle", 
+       title="20- blue/orange colocalization")
 
 grid.newpage()
 pushViewport(viewport(layout=grid.layout(1,2)))
