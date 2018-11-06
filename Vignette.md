@@ -11,11 +11,15 @@ Cell Profiles will take a series of fluorescent profiles acquired in ImageJ/Fiji
 1. Work on only one image at a time. The ROI manager in ImageJ is not so sophisticated that it will keep track of multiple windows.
 
 2. Select cells in your image and save one at a time as ROIs (press ‘t’ once a cell is selected). Use the live profile view to choose your selections carefully.
-![Drawing individual profiles](imageJ_1.jpg)
+
+[[images/collection-1.jpeg]]
+
 3. If working with a stack, remove slice info from the ROIs using the ROI manager (or else reduce your stack to one image), and ensure the correct layer is active.
 
 4. Choose multiplot from the ROI manager, then copy the data points from the list view into a spreadsheet.
-![Capturing multiple profiles](imageJ_2.jpg)
+
+[[/images/collection-2.jpeg]]
+
 5. Save the spreadsheet as a .csv file.
 
 Note: although the labels for the ggplot graphs assume your source images were calibrated at the um scale, they are trivial to change to other scales.
@@ -98,6 +102,8 @@ g <- ggplot(data=profileResults$interpolated,
 g
 ```
 
+[[images/ex1.png]]
+
 6. If desired, adjust the options, then execute again.
 
 ```R
@@ -131,6 +137,8 @@ g2 <- ggplot(data=profileResults$native,
 #dev.new(width=4, height=3, noRStudioGD=TRUE)
 g2
 ```
+
+[[images/ex2.png]]
 
 ## Saving graphs
 The last drawn graph can be saved directly as png, tiff, or pdf files with the following commands:
@@ -249,6 +257,7 @@ pushViewport(viewport(layout=grid.layout(1,2)))
 print(g,vp=vplayout(1,1))
 print(g2,vp=vplayout(1,2))
 ```
+[[images/1.png]]
 
 ## Contrast
 Ideally, native contrast could always be used. However, variations in fluorescence intensity between cells can make visualization difficult, and particularly intense fluorescence can throw off the color scale (although this is mitigated somewhat by the default `range=c(0.02,0.98)` ). Note the bright streaks in graph 3.
@@ -270,6 +279,7 @@ pushViewport(viewport(layout=grid.layout(1,2)))
 print(pt3,vp=vplayout(1,1))
 print(pt4,vp=vplayout(1,2))
 ```
+[[images/3.png]]
 
 One way to resolve differences in fluorescence is by dividing each value in the cell by the cell’s average fluorescence. This emphasizes differences in profile fluorescence, and makes it easier to see the fluorescence patterns in all cells. 
 
@@ -303,6 +313,7 @@ print(pt6,vp=vplayout(1,2))
 print(pt7,vp=vplayout(2,1))
 print(pt8,vp=vplayout(2,2))
 ```
+[[images/5.png]]
 
 ## Alignment
 There are several options for adjusting the orientations of individual cell profiles. Aside from the native orientation (graph 9), cells can be randomly flipped (graph 11), or aligned so that the brightest sides of all cells are together (based on pole-weighted intensity, graph 10).
@@ -351,6 +362,7 @@ print(pt12,vp=vplayout(2,2))
 print(pt13,vp=vplayout(3,1))
 print(pt14,vp=vplayout(3,2))
 ```
+[[images/9.png]]
 
 ## Additional ways to plot data
 Depending on how creative you're feeling, there are a variety of other ways to use this length/intensity data. For instance, you can split the cell length population into distinct quantiles, then plot each quantile as pseudo-violin plots, where width indicates average intensity per relative cell length within that quantile (graph 15). Okay, maybe that is getting a little *too* creative.
@@ -506,6 +518,7 @@ cat(" ---> This one takes a moment to draw... be patient. <---")
 print(pt17,vp=vplayout(2,1))
 print(pt18,vp=vplayout(2,2))
 ```
+[[images/15.png]]
 
 ## Cell profile colocalization
 If you have colocalization data, you can also visualize this by combining the results of two cell profiles calculations. For this to work properly, the data must be exactly the same, except for the differences in intensity values. MicrobeTracker occasionally produces errors where one color for a few cells is shorter by one data point, so if you run into errors, examine your data carefully.
@@ -593,3 +606,4 @@ pushViewport(viewport(layout=grid.layout(1,2)))
 print(pt19,vp=vplayout(1,1))
 print(pt20,vp=vplayout(1,2))
 ```
+[[images/19.png]]
